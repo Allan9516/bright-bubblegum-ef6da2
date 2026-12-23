@@ -1336,7 +1336,7 @@ async function cloudList(){
   if(!r.ok) return [];
   const j=await r.json();
   return (j.documents||[]).map(d=>{
-    const f=d.fields||{},id=d.name.split("/").pop();
+    const f=d.fields||{},id=String(d.name).split("/").pop().replace(/[^\w-]/g,"");
     return {id,name:(f.name&&f.name.stringValue)||"?",
       iq:+((f.iq&&f.iq.integerValue)||0),pts:+((f.pts&&f.pts.integerValue)||0),
       level:+((f.level&&f.level.integerValue)||1)};
@@ -1392,10 +1392,10 @@ function paintRows(){
   if(!cache.length){ rows.innerHTML='<div class="row">Ingen har spillet endnu. Klar den første bane, så står du øverst.</div>'; return; }
   rows.innerHTML=cache.map((e,i)=>
     `<div class="row${e.id===me.id?" me":""}"><span class="n">${i+1}</span>
-     <span class="nm">${e.name.replace(/[<>&]/g,"")}</span>
-     <span class="iq">${(e.pts||0).toLocaleString(window.LANG||"da")}</span>
-     <span style="opacity:.7;font-size:11px">IQ ${e.iq} · ${window.T("boardLevel",{n:e.level})}</span>
-     <button class="del" data-id="${e.id}" data-name="${e.name.replace(/["<>&]/g,"")}"
+     <span class="nm">${String(e.name).replace(/[<>&]/g,"")}</span>
+     <span class="iq">${(+e.pts||0).toLocaleString(window.LANG||"da")}</span>
+     <span style="opacity:.7;font-size:11px">IQ ${+e.iq||0} · ${window.T("boardLevel",{n:+e.level||1})}</span>
+     <button class="del" data-id="${String(e.id).replace(/[^\w-]/g,"")}" data-name="${e.name.replace(/["<>&]/g,"")}"
        aria-label="Fjern">✕</button></div>`).join("");
   rows.querySelectorAll(".del").forEach(b=>{ b.onclick=ev=>{ ev.stopPropagation(); removeEntry(b.dataset.id,b.dataset.name); }; });
 }
