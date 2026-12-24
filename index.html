@@ -525,7 +525,7 @@
     <div id="cStatus" style="padding:0 12px 10px;font-size:13px;color:#ffe9c2"></div>
     <div class="namebox"><button id="inviteBtn" style="flex:1;background:linear-gradient(180deg,#f2bd58,#cf9226)" data-i18n="invite">Inviter andre</button></div>
   </div>
-  <div style="text-align:center;font-size:11px;color:#e0c89a;padding:6px 0 2px;letter-spacing:1px">version 28</div>
+  <div style="text-align:center;font-size:11px;color:#e0c89a;padding:6px 0 2px;letter-spacing:1px">version 29</div>
   <div class="bnote" data-i18n="shareNote">Toplisten deles med alle der spiller.</div>
   <button class="close" id="resetAll" style="background:rgba(255,255,255,.1);color:#ffd2c2;box-shadow:none" data-i18n="newGame">Start forfra</button>
   <button class="close" id="closeBoard" style="margin-top:0" data-i18n="close">Luk</button>
@@ -1221,6 +1221,13 @@ function startLevel(n){
     G.shuffles=r.shuffles!==undefined?r.shuffles:G.shuffles;
     G.hints=r.hints!==undefined?r.hints:G.hints;
     G.startIQ=r.startIQ!==undefined?r.startIQ:IQ;
+    /* en gemning uden en eneste brik tilbage kan ikke spilles - det sker hvis
+       telefonen lukkede spillet praecis da banen blev ryddet. Giv en frisk bane
+       paa samme niveau; point, niveau og IQ roeres ikke. */
+    if(!G.tiles.some(t=>t.state==="board")){
+      setSeed(SEED,n);
+      G=generate(n);
+    }
   }
   RESTORE=null;
   try{
