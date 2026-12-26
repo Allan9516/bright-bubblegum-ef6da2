@@ -250,13 +250,15 @@
   .bcard h3{padding:16px;font-size:20px;text-align:center;color:#ffe9c2;
     background:linear-gradient(180deg,#b7813f,#8a5327);border-bottom:2px solid #4f2c11}
   .rows{overflow:auto;padding:10px 12px;-webkit-overflow-scrolling:touch}
-  .row{display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:7px;border-radius:12px;
+  .row{display:flex;align-items:center;gap:8px;padding:9px 9px;margin-bottom:7px;border-radius:12px;
     background:rgba(0,0,0,.22);font-size:14px;color:#f6ead2}
   .row.me{background:linear-gradient(180deg,#f2bd58,#d0921f);color:#3c2606;font-weight:700}
   .row .n{width:26px;font-weight:800;color:#ffd77e}
   .row.me .n{color:#5a3a06}
-  .row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .row .iq{font-weight:800;font-variant-numeric:tabular-nums}
+  .row .nm{flex:1 1 auto;min-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .sc{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+  .row .iq{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row .meta{opacity:.72;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-variant-numeric:tabular-nums}
   .row .del{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:none;
     background:rgba(0,0,0,.3);color:#ffb9ad;font-size:13px;line-height:1;cursor:pointer}
   .row.me .del{background:rgba(90,58,6,.25);color:#7a4a10}
@@ -1623,8 +1625,8 @@ function paintRows(){
   rows.innerHTML=cache.map((e,i)=>
     `<div class="row${e.id===me.id?" me":""}"><span class="n">${i+1}</span>
      <span class="nm">${String(e.name).replace(/[<>&]/g,"")}</span>
-     <span class="iq">${(+e.pts||0).toLocaleString(window.LANG||"da")}</span>
-     <span style="opacity:.7;font-size:11px">IQ ${+e.iq||0} · ${window.T("boardLevel",{n:+e.level||1})}${e.week>0?" · +"+(+e.week).toLocaleString(window.LANG||"da")+" "+window.T("famWeek"):""}</span>
+     <span class="sc"><span class="iq">${(+e.pts||0).toLocaleString(window.LANG||"da")}</span>
+     <span class="meta">IQ ${(+e.iq||0).toLocaleString(window.LANG||"da")} · ${window.T("boardLevel",{n:+e.level||1})}${e.week>0?" · +"+(+e.week).toLocaleString(window.LANG||"da")+" "+window.T("famWeek"):""}</span></span>
      <button class="del" style="${e.id===me.id?'':'display:none'}" data-id="${String(e.id).replace(/[^\w-]/g,"")}" data-name="${e.name.replace(/["<>&]/g,"")}"
        aria-label="Fjern">✕</button></div>`).join("");
   rows.querySelectorAll(".del").forEach(b=>{ b.onclick=ev=>{ ev.stopPropagation(); removeEntry(b.dataset.id,b.dataset.name); }; });
