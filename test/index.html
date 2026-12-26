@@ -223,6 +223,7 @@
   #home .play:active{transform:translateY(4px);box-shadow:0 3px 0 #9c4f0b}
 
   /* ================= topliste ================= */
+  .famlbl{padding:10px 14px 3px;font-size:12px;letter-spacing:.4px;color:#e0c89a}
   #famBox{position:fixed;inset:0;z-index:232;display:none;place-items:center;padding:18px;background:rgba(2,14,10,.72)}
   #famBox.on{display:grid}
   #duelBox{position:fixed;inset:0;z-index:225;display:none;place-items:center;padding:22px;
@@ -568,7 +569,7 @@
 <div id="board"><div class="bcard">
   <h3 data-i18n="leaderboard">Topliste</h3>
   <div class="rows" id="rows"></div>
-  <div class="namebox"><input id="nameIn" maxlength="14" data-i18n-ph="yourName" placeholder="Dit navn"><button id="saveName" data-i18n="save">Gem</button></div>
+  <div class="namebox"><input id="nameIn" maxlength="16" data-i18n-ph="yourName" placeholder="Dit navn"><button id="saveName" data-i18n="save">Gem</button></div>
   <div class="namebox" style="gap:6px">
     <button id="backupBtn" style="flex:1;background:linear-gradient(180deg,#f2bd58,#cf9226)" data-i18n="backup">Sikkerhedskode</button></div>
   <div class="namebox" style="gap:6px">
@@ -590,17 +591,26 @@
 
 <div id="famBox"><div class="bcard">
   <h3 data-i18n="famTitle">Familie</h3>
-  <div class="bnote" id="famIntro" data-i18n="famIntro"></div>
   <div id="famUd">
+    <div class="bnote" data-i18n="famIntro"></div>
+    <div class="famlbl" data-i18n="famNameLbl">Dit kaldenavn</div>
+    <div class="namebox"><input id="famNavn" maxlength="16" autocomplete="nickname" data-i18n-ph="famNamePh" placeholder="Fx Mormor"></div>
     <div class="namebox"><button id="famNy" style="flex:1;background:linear-gradient(180deg,#2f9c57,#176c36);color:#eaffee" data-i18n="famCreate">Opret familie</button></div>
-    <div class="namebox"><input id="famKode" maxlength="9" autocapitalize="characters" data-i18n-ph="famCodePh" placeholder="Familiekode"><button id="famMed" data-i18n="famJoinBtn">Tilslut</button></div>
+    <div class="famlbl" data-i18n="famCodeLbl">Familie-kode</div>
+    <div class="namebox"><input id="famKode" maxlength="11" autocomplete="off" autocapitalize="characters" data-i18n-ph="famCodePh" placeholder="XXXX-XXXX"></div>
+    <div class="namebox"><button id="famMed" style="flex:1" data-i18n="famJoinBtn">Tilslut</button></div>
+    <div class="bnote" style="font-size:12px" data-i18n="famPrivacy"></div>
   </div>
   <div id="famInd" style="display:none">
-    <div style="text-align:center;padding:4px 12px 2px;font-size:12px;color:#e0c89a" data-i18n="famYourCode">Jeres familiekode</div>
-    <div id="famVisKode" style="text-align:center;font-size:26px;font-weight:900;letter-spacing:3px;color:#ffd77e;padding:2px 0 10px"></div>
+    <div class="famlbl" style="text-align:center" data-i18n="famCodeLbl">Familie-kode</div>
+    <div id="famVisKode" style="text-align:center;font-size:27px;font-weight:900;letter-spacing:3px;color:#ffd77e;padding:2px 0 8px"></div>
     <div class="namebox" style="gap:6px">
-      <button id="famKopi" style="flex:1;background:linear-gradient(180deg,#f2bd58,#cf9226)" data-i18n="famShare">Send koden</button></div>
-    <div class="namebox"><button id="famUdAf" style="flex:1;background:rgba(255,255,255,.1);color:#ffd2c2" data-i18n="famLeave">Forlad familien</button></div>
+      <button id="famKopi" style="flex:1" data-i18n="famCopy">Kopiér</button>
+      <button id="famDel" style="flex:1;background:linear-gradient(180deg,#f2bd58,#cf9226)" data-i18n="famShare">Del</button></div>
+    <div id="famAntal" style="text-align:center;font-size:13px;color:#e0c89a;padding:2px 0 4px"></div>
+    <div class="namebox" style="gap:6px">
+      <button id="famNavnSkift" style="flex:1" data-i18n="famRename">Skift navn</button>
+      <button id="famUdAf" style="flex:1;background:rgba(255,255,255,.1);color:#ffd2c2" data-i18n="famLeave">Forlad familien</button></div>
   </div>
   <div id="famStatus" style="padding:2px 12px 8px;font-size:13px;color:#ffe9c2;text-align:center"></div>
   <button class="close" id="famGammel" style="margin-top:0;background:rgba(255,255,255,.08);color:#cdbb97;box-shadow:none;font-size:13px" data-i18n="famOld">Gammel fælles topliste</button>
@@ -656,7 +666,7 @@ På forsiden: ⚔️ dyst · 🏆 topliste · 🌐 sprog · 🎁 julekalender</d
 <script>
 /* ================= sprog ================= */
 window.I18N={
- da:{famBtn:"Familie",famTitle:"Familie",famIntro:"Opret en familie, eller tilslut dig med koden fra en anden. Så står I på samme liste og kan følge hinandens point.",famNameFirst:"Skriv dit navn øverst i toplisten først.",famCreate:"Opret familie",famJoinBtn:"Tilslut",famCodePh:"Familiekode, fx ABCD-2345",famYourCode:"Jeres familiekode",famCopy:"Kopiér kode",famCopied:"Koden er kopieret",famShare:"Send koden",famLeave:"Forlad familien",famLeaveSure:"Forlad familien? Dine point bliver på telefonen.",famBadCode:"Der er ingen familie med den kode.",famFull:"Familien er fuld.",famOffline:"Kunne ikke nå serveren. Prøv igen om lidt.",famMade:"Familien er oprettet. Send koden til de andre.",famJoined:"Du er med i familien nu.",famLeft:"Du har forladt familien.",famWeek:"ugen",famOld:"Gammel fælles topliste",famShareMsg:"Kom med på vores familie-topliste i IQ Mahjong. Åbn spillet, tryk på trofæet og så Familie, og skriv koden: {c}",r0:"Nysgerrig",r1:"Kvik",r2:"Skarp",r3:"Klog",r4:"Skarpsindig",r5:"Brillant",r6:"Genial",r7:"Geni",
+ da:{famPrivacy:"Kun navn, point, IQ og bane deles med familien. Ingen email, adgangskode eller placering.",famNewName:"Nyt kaldenavn",famRenamed:"Navnet er skiftet.",famCount:"{n} med i familien",famRename:"Skift navn",famCodeLbl:"Familie-kode",famNamePh:"Fx Mormor",famNameLbl:"Dit kaldenavn",famBtn:"Familie",famTitle:"Familie",famIntro:"Lav en lille rangliste med familien. Én opretter familien og deler koden, resten tilslutter sig med koden.",famNameFirst:"Skriv dit navn øverst i toplisten først.",famCreate:"Opret familie",famJoinBtn:"Tilslut",famCodePh:"XXXX-XXXX",famYourCode:"Jeres familiekode",famCopy:"Kopiér",famCopied:"Koden er kopieret",famShare:"Del",famLeave:"Forlad familien",famLeaveSure:"Forlad familien? Dine point bliver på telefonen.",famBadCode:"Der er ingen familie med den kode.",famFull:"Familien er fuld.",famOffline:"Kunne ikke nå serveren. Prøv igen om lidt.",famMade:"Familien er oprettet. Send koden til de andre.",famJoined:"Du er med i familien nu.",famLeft:"Du har forladt familien.",famWeek:"ugen",famOld:"Gammel fælles topliste",famShareMsg:"Kom med på vores familie-topliste i IQ Mahjong. Åbn spillet, tryk på trofæet og så Familie, og skriv koden: {c}",r0:"Nysgerrig",r1:"Kvik",r2:"Skarp",r3:"Klog",r4:"Skarpsindig",r5:"Brillant",r6:"Genial",r7:"Geni",
   newRank:"Ny rang: {r} · IQ {iq}",lvlDoneT:"Bane {n} klaret",
   lvlDoneB:"Bane {m} har {tiles} brikker i {layers} lag og {kinds} slags motiver.",
   playOn:"Spil videre",toHome:"Til forsiden",overT:"Bakken er fuld",
@@ -669,7 +679,7 @@ window.I18N={
   p3:["Flot!","Godt set!","Sådan!"],p5:["Stærkt spillet!","Du er i gang!","Skarpt!"],
   p8:["Fantastisk!","Du brænder!","Imponerende!"],p12:["Utroligt!","Uovervindelig!","Mesterligt!"],copyCode:"Kopiér kode",fromCode:"Hent fra en kode (erstatter det, du har nu):",getBtn:"Hent",pasteHere:"Indsæt kode her",backupHow:"Kopiér koden og gem den, fx i Noter. Med koden kan du hente point, bane og jeres rum tilbage — også på en anden telefon.",backup:"Sikkerhedskode",restore:"Gendan",backupInfo:"Gem koden et sikkert sted. Med den kan du hente dit spil og jeres rum tilbage på en hvilken som helst telefon.",backupTxt:"Min sikkerhedskode til IQ Mahjong. Gem den — med den kan jeg hente mit spil tilbage: {c}",restoreAsk:"Indsæt din sikkerhedskode:",restoreOk:"Hentet tilbage: {n} · {p} point · bane {l}",restoreBad:"Koden kunne ikke læses",restoreNone:"Fandt ingen fremgang til den kode",delAsk:"Fjern {n} fra toplisten?",delOk:"{n} er fjernet",delFail:"Kunne ikke fjerne {n}",invite:"Inviter andre",inviteTxt:"Kom og spil IQ Mahjong med os — tryk på linket, så er du med på vores fælles topliste: {u}",cloudOk:"Forbundet! I er på samme liste nu.",cloudFail:"Kunne ikke forbinde. Tjek project ID og API key.",joined:"Du er med på toplisten «{r}»",connecting:"Forbinder…",shareMine:"Del mine point",pasteCode:"Indsæt kode",pasteAsk:"Indsæt koden du har fået:",pasteBad:"Koden kunne ikke læses",pasteOk:"{n} er nu på listen",shareScore:"{n}: {p} point · bane {l} i IQ Mahjong. Indsæt min kode i din topliste: {c}",points:"Point",best:"Rekord",resume:"Fortsæt bane {n}",newGame:"Start forfra",resetAsk:"Start helt forfra? Dine point og din bane nulstilles.",yes:"Ja, start forfra",no:"Nej, behold",combo:"Kæde x{k}",lvlBonus:"Bane-bonus +{p}",cloudTitle:"Fælles topliste",cloudInfo:"Skriv jeres rumnavn, så ser I hinandens point. Projekt-id og nøgle får du i Firebase — se vejledningen.",room:"Rumnavn",connect:"Forbind",cloudOn:"Forbundet til {r}",refresh:"Opdater",duelTitle:"Dyst",duelInfo:"I spiller de præcis samme baner. Brug samme kode, spil til I taber, og se hvem der får flest point.",duelCode:"Dystkode",duelNew:"Ny kode",duelStart:"Start dyst",duelResultT:"Din dyst er slut",duelResultB:"Kode {c} · {iq} point · bane {n}. Send resultatet til din modstander.",shareBtn:"Send resultat",copied:"Kopieret",endDuel:"Afslut dyst",duelOn:"Dyst {c}",shareText:"Jeg fik {iq} point på bane {n} i IQ Mahjong (dystkode {c}). Kan du slå det?",helpBtn:"Sådan spiller du",helpT:"Sådan spiller du",helpB:"1. Tryk på en fri brik med guldkant. Brikker uden guldkant er låst af en brik ovenpå eller af brikker på begge sider. Mærket øverst på brikken viser tallet eller tegnet, så motiverne er lettere at kende.\n\n2. Brikken ryger i bakken nederst. To ens forsvinder og giver point. Den grønne ring kommer kun, når du bruger Tip.\n\n3. Bakken har kun 4 pladser. Bliver den fuld uden et par, er banen tabt.\n\n4. Guldbrikker med x2 giver dobbelt, når begge brikker i parret er guld.\n\nTip: Kig efter et par, før du fylder bakken.\n\nPå forsiden: ⚔️ dyst · 🏆 topliste · 🌐 sprog · 🎁 julekalender",homeLbl:"Hjem",hintLbl:"Tip",undoLbl:"Fortryd",shufLbl:"Bland",helpLbl:"Hjælp",leftLbl:"{n} tilbage",noPair:"Ingen frie par lige nu",locked:"Den brik er låst. Vælg en lys brik."},
 
- en:{famBtn:"Family",famTitle:"Family",famIntro:"Create a family, or join with someone else's code. Then you share one list and can follow each other's points.",famNameFirst:"Enter your name at the top of the leaderboard first.",famCreate:"Create family",famJoinBtn:"Join",famCodePh:"Family code, e.g. ABCD-2345",famYourCode:"Your family code",famCopy:"Copy code",famCopied:"Code copied",famShare:"Send the code",famLeave:"Leave family",famLeaveSure:"Leave the family? Your points stay on your phone.",famBadCode:"No family has that code.",famFull:"The family is full.",famOffline:"Could not reach the server. Try again shortly.",famMade:"Family created. Send the code to the others.",famJoined:"You are in the family now.",famLeft:"You have left the family.",famWeek:"week",famOld:"Old shared leaderboard",famShareMsg:"Join our family leaderboard in IQ Mahjong. Open the game, tap the trophy and then Family, and enter the code: {c}",r0:"Curious",r1:"Quick",r2:"Sharp",r3:"Clever",r4:"Astute",r5:"Brilliant",r6:"Ingenious",r7:"Genius",
+ en:{famPrivacy:"Only name, points, IQ and level are shared with the family. No email, password or location.",famNewName:"New nickname",famRenamed:"Name changed.",famCount:"{n} in the family",famRename:"Change name",famCodeLbl:"Family code",famNamePh:"E.g. Grandma",famNameLbl:"Your nickname",famBtn:"Family",famTitle:"Family",famIntro:"Make a little leaderboard with the family. One person creates the family and shares the code, the rest join with it.",famNameFirst:"Enter your name at the top of the leaderboard first.",famCreate:"Create family",famJoinBtn:"Join",famCodePh:"XXXX-XXXX",famYourCode:"Your family code",famCopy:"Copy",famCopied:"Code copied",famShare:"Share",famLeave:"Leave family",famLeaveSure:"Leave the family? Your points stay on your phone.",famBadCode:"No family has that code.",famFull:"The family is full.",famOffline:"Could not reach the server. Try again shortly.",famMade:"Family created. Send the code to the others.",famJoined:"You are in the family now.",famLeft:"You have left the family.",famWeek:"week",famOld:"Old shared leaderboard",famShareMsg:"Join our family leaderboard in IQ Mahjong. Open the game, tap the trophy and then Family, and enter the code: {c}",r0:"Curious",r1:"Quick",r2:"Sharp",r3:"Clever",r4:"Astute",r5:"Brilliant",r6:"Ingenious",r7:"Genius",
   newRank:"New rank: {r} · IQ {iq}",lvlDoneT:"Level {n} cleared",
   lvlDoneB:"Level {m} has {tiles} tiles in {layers} layers and {kinds} different designs.",
   playOn:"Keep playing",toHome:"Back to home",overT:"The tray is full",
@@ -1882,7 +1892,7 @@ document.getElementById("resetAll").onclick=async()=>{
   await submit(); paintHome(); homeEl.classList.remove("hidden");
 };
 document.getElementById("saveName").onclick=async()=>{
-  const v=document.getElementById("nameIn").value.trim().slice(0,14);
+  const v=document.getElementById("nameIn").value.trim().slice(0,16);
   if(!v) return;
   me.name=v; await setJSON(ME_KEY,me,false); await submit(); paintRows(); paintHome();
 };
@@ -1909,15 +1919,29 @@ const famStatus=document.getElementById("famStatus");
 function famTegn(){
   document.getElementById("famUd").style.display=FAM?"none":"block";
   document.getElementById("famInd").style.display=FAM?"block":"none";
-  document.getElementById("famIntro").style.display=FAM?"none":"block";
-  if(FAM) document.getElementById("famVisKode").textContent=FAM.code;
+  if(FAM){
+    document.getElementById("famVisKode").textContent=FAM.code;
+    document.getElementById("famAntal").textContent=cache.length?window.T("famCount",{n:cache.length}):"";
+  }else{
+    document.getElementById("famNavn").value=me.name||"";
+  }
+}
+/* navnet tages fra familie-feltet og gemmes samme sted som toplistens navn */
+async function famNavnet(){
+  const n=(document.getElementById("famNavn").value||"").trim();
+  if(n.length>=2){
+    me.name=n.slice(0,16);
+    await setJSON(ME_KEY,me,false);
+    document.getElementById("nameIn").value=me.name;
+  }
+  return me.name||"";
 }
 function famBesked(n){ famStatus.textContent=window.T(n)||n; }
 function famFejl(r){
   famBesked(r&&r.error==="bad_code"?"famBadCode":r&&r.error==="full"?"famFull":
             r&&r.error==="bad_name"?"famNameFirst":"famOffline");
 }
-async function famEfter(){ famTegn(); cache=await famHent(); paintRows(); paintHome(); }
+async function famEfter(){ cache=await famHent(); famTegn(); paintRows(); paintHome(); }
 document.getElementById("famBtn").onclick=()=>{ famStatus.textContent=""; famTegn(); famBox.classList.add("on"); };
 document.getElementById("famLuk").onclick=()=>famBox.classList.remove("on");
 famBox.addEventListener("click",e=>{ if(e.target===famBox) famBox.classList.remove("on"); });
@@ -1927,7 +1951,7 @@ document.getElementById("famGammel").onclick=()=>{
   b.style.display=b.style.display==="none"?"block":"none";
 };
 document.getElementById("famNy").onclick=async()=>{
-  if(!me.name||me.name.length<2){ famBesked("famNameFirst"); return; }
+  if((await famNavnet()).length<2){ famBesked("famNameFirst"); return; }
   famBesked("…");
   try{
     const r=await famKald("create",Object.assign({name:me.name},famTal()));
@@ -1937,7 +1961,7 @@ document.getElementById("famNy").onclick=async()=>{
   }catch(e){ famBesked("famOffline"); }
 };
 document.getElementById("famMed").onclick=async()=>{
-  if(!me.name||me.name.length<2){ famBesked("famNameFirst"); return; }
+  if((await famNavnet()).length<2){ famBesked("famNameFirst"); return; }
   const kode=document.getElementById("famKode").value.trim();
   if(!kode){ famBesked("famBadCode"); return; }
   famBesked("…");
@@ -1949,9 +1973,24 @@ document.getElementById("famMed").onclick=async()=>{
   }catch(e){ famBesked("famOffline"); }
 };
 document.getElementById("famKopi").onclick=async()=>{
+  try{ await navigator.clipboard.writeText(FAM.code); famBesked("famCopied"); }
+  catch(e){ famBesked("famCopied"); }
+};
+document.getElementById("famDel").onclick=async()=>{
   const t=window.T("famShareMsg",{c:FAM.code});
   try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){}
-  try{ await navigator.clipboard.writeText(FAM.code); famBesked("famCopied"); }catch(e){}
+  try{ await navigator.clipboard.writeText(t); famBesked("famCopied"); }catch(e){}
+};
+document.getElementById("famNavnSkift").onclick=async()=>{
+  const n=(prompt(window.T("famNewName"),me.name)||"").trim();
+  if(n.length<2) return;
+  famBesked("…");
+  try{
+    const r=await famKald("rename",{code:FAM.code,playerId:FAM.playerId,token:FAM.token,name:n.slice(0,16)});
+    if(!r||!r.ok){ famFejl(r); return; }
+    me.name=r.name; await setJSON(ME_KEY,me,false); document.getElementById("nameIn").value=me.name;
+    await famEfter(); famBesked("famRenamed");
+  }catch(e){ famBesked("famOffline"); }
 };
 document.getElementById("famUdAf").onclick=async()=>{
   if(!confirm(window.T("famLeaveSure"))) return;
