@@ -224,6 +224,33 @@
 
   /* ================= topliste ================= */
   .famlbl{padding:10px 14px 3px;font-size:12px;letter-spacing:.4px;color:#e0c89a}
+  .homerow{display:flex;gap:8px;justify-content:center;width:min(92%,420px);margin:10px auto 0;z-index:4;position:relative}
+  .homemini{flex:1;position:relative;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 12px;border-radius:14px;font-family:inherit;font-size:14px;font-weight:800;
+    border:2px solid #d8ab6a;background:linear-gradient(180deg,#8b5a2b,#5e3a16);color:#ffe9c2;
+    box-shadow:0 4px 0 #3d2410}
+  .homemini:active{transform:translateY(2px);box-shadow:0 2px 0 #3d2410}
+  .homemini b{font-variant-numeric:tabular-nums;color:#ffd77e}
+  .homemini .nydot{position:absolute;top:-5px;right:-5px}
+  #dagBox{position:fixed;inset:0;z-index:234;display:none;place-items:center;padding:18px;background:rgba(2,14,10,.74)}
+  #dagBox.on{display:grid}
+  .kister{display:flex;gap:9px;padding:10px 12px 4px}
+  .kiste{flex:1;position:relative;border-radius:14px;border:2px solid #c99526;padding:9px 4px 7px;
+    font-family:inherit;background:linear-gradient(180deg,#8b5a2b,#5e3a16);color:#ffe9c2;
+    display:grid;place-items:center;gap:3px;box-shadow:0 3px 0 #3d2410}
+  .kiste span{font-size:25px;line-height:1}
+  .kiste small{font-size:10px;font-weight:800;letter-spacing:.2px}
+  .kiste.klar{background:linear-gradient(180deg,#229752,#0c5128);border-color:#ffe9a8;animation:glim 1.7s ease-in-out infinite}
+  .kiste.aaben{background:linear-gradient(180deg,#f6e7c6,#d9c093);border-color:#a07d43;color:#6b3f1b;box-shadow:0 3px 0 #8a6a3a}
+  .kiste.laast{opacity:.55}
+  .opg{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .opg:last-of-type{border-bottom:none}
+  .opgT{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:#ffe9c2}
+  .opgT b{font-variant-numeric:tabular-nums;font-size:13px;color:#e0c89a;flex:0 0 auto}
+  .opgB{height:9px;border-radius:9px;background:rgba(0,0,0,.3);margin-top:6px;overflow:hidden}
+  .opgB i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f2bd58,#ffd77e);transition:width .4s}
+  .opg.faerdig .opgT{color:#9fe3b4}
+  .opg.faerdig .opgB i{background:linear-gradient(90deg,#2f9c57,#6fd396)}
   #famBox{position:fixed;inset:0;z-index:232;display:none;place-items:center;padding:18px;background:rgba(2,14,10,.72)}
   #famBox.on{display:grid}
   #duelBox{position:fixed;inset:0;z-index:225;display:none;place-items:center;padding:22px;
@@ -565,6 +592,9 @@
   </div>
 
   <button class="play" id="playBtn">Niveau <span id="homeLvl">1</span></button>
+  <div class="homerow">
+    <button class="homemini" id="dagBtn"><span data-i18n="dagBtn">Dagens opgaver</span><b id="dagTal">0/3</b></button>
+  </div>
   <button class="helpHome" id="helpBtnHome" data-i18n="helpBtn">Sådan spiller du</button>
 </div>
 
@@ -585,10 +615,19 @@
     <div id="cStatus" style="padding:0 12px 10px;font-size:13px;color:#ffe9c2"></div>
     <div class="namebox"><button id="inviteBtn" style="flex:1;background:linear-gradient(180deg,#f2bd58,#cf9226)" data-i18n="invite">Inviter andre</button></div>
   </div>
-  <div style="text-align:center;font-size:11px;color:#e0c89a;padding:6px 0 2px;letter-spacing:1px">version 31 · TESTUDGAVE</div>
+  <div style="text-align:center;font-size:11px;color:#e0c89a;padding:6px 0 2px;letter-spacing:1px">version 33 · TESTUDGAVE</div>
   <div class="bnote" data-i18n="shareNote">Toplisten deles med alle der spiller. Dit navn og dine point kan ses af andre.</div>
   <button class="close" id="resetAll" style="background:rgba(255,255,255,.1);color:#ffd2c2;box-shadow:none" data-i18n="newGame">Start forfra</button>
   <button class="close" id="closeBoard" style="margin-top:0" data-i18n="close">Luk</button>
+</div></div>
+
+<div id="dagBox"><div class="bcard">
+  <h3 data-i18n="dagTitle">Dagens opgaver</h3>
+  <div class="bnote" data-i18n="dagIntro"></div>
+  <div class="kister" id="kister"></div>
+  <div id="opgaver"></div>
+  <div id="dagStatus" style="padding:4px 12px 8px;font-size:13px;color:#ffe9c2;text-align:center"></div>
+  <button class="close" id="dagLuk" data-i18n="close">Luk</button>
 </div></div>
 
 <div id="famBox"><div class="bcard">
@@ -668,7 +707,7 @@ På forsiden: ⚔️ dyst · 🏆 topliste · 🌐 sprog · 🎁 julekalender</d
 <script>
 /* ================= sprog ================= */
 window.I18N={
- da:{famPrivacy:"Kun navn, point, IQ og bane deles med familien. Ingen email, adgangskode eller placering.",famNewName:"Nyt kaldenavn",famRenamed:"Navnet er skiftet.",famCount:"{n} med i familien",famRename:"Skift navn",famCodeLbl:"Familie-kode",famNamePh:"Fx Mormor",famNameLbl:"Dit kaldenavn",famBtn:"Familie",famTitle:"Familie",famIntro:"Lav en lille rangliste med familien. Én opretter familien og deler koden, resten tilslutter sig med koden.",famNameFirst:"Skriv dit navn øverst i toplisten først.",famCreate:"Opret familie",famJoinBtn:"Tilslut",famCodePh:"XXXX-XXXX",famYourCode:"Jeres familiekode",famCopy:"Kopiér",famCopied:"Koden er kopieret",famShare:"Del",famLeave:"Forlad familien",famLeaveSure:"Forlad familien? Dine point bliver på telefonen.",famBadCode:"Der er ingen familie med den kode.",famFull:"Familien er fuld.",famOffline:"Kunne ikke nå serveren. Prøv igen om lidt.",famMade:"Familien er oprettet. Send koden til de andre.",famJoined:"Du er med i familien nu.",famLeft:"Du har forladt familien.",famWeek:"ugen",famOld:"Gammel fælles topliste",famShareMsg:"Kom med på vores familie-topliste i IQ Mahjong. Åbn spillet, tryk på trofæet og så Familie, og skriv koden: {c}",r0:"Nysgerrig",r1:"Kvik",r2:"Skarp",r3:"Klog",r4:"Skarpsindig",r5:"Brillant",r6:"Genial",r7:"Geni",
+ da:{dagLocked1:"1 opgave",dagBtn:"Dagens opgaver",dagTitle:"Dagens opgaver",dagIntro:"Tre nye opgaver hver dag. Klar dem, og kisterne åbner.",dagDone:"Klaret",dagOpen:"Åbn",dagTaken:"Åbnet",dagLocked:"{n} opgaver",dagNew:"Nye opgaver i morgen",dagGot:"Du fik {p}",dagChest:"Kiste",dagAllDone:"Alle tre opgaver er klaret. Godt gået.",tPair:"Læg {n} par",tLevel:"Klar {n} baner",tChain:"Få en kæde på {n}",tGold:"Tag {n} guldpar",tClean:"Klar en bane uden tip",famPrivacy:"Kun navn, point, IQ og bane deles med familien. Ingen email, adgangskode eller placering.",famNewName:"Nyt kaldenavn",famRenamed:"Navnet er skiftet.",famCount:"{n} med i familien",famRename:"Skift navn",famCodeLbl:"Familie-kode",famNamePh:"Fx Mormor",famNameLbl:"Dit kaldenavn",famBtn:"Familie",famTitle:"Familie",famIntro:"Lav en lille rangliste med familien. Én opretter familien og deler koden, resten tilslutter sig med koden.",famNameFirst:"Skriv dit navn øverst i toplisten først.",famCreate:"Opret familie",famJoinBtn:"Tilslut",famCodePh:"XXXX-XXXX",famYourCode:"Jeres familiekode",famCopy:"Kopiér",famCopied:"Koden er kopieret",famShare:"Del",famLeave:"Forlad familien",famLeaveSure:"Forlad familien? Dine point bliver på telefonen.",famBadCode:"Der er ingen familie med den kode.",famFull:"Familien er fuld.",famOffline:"Kunne ikke nå serveren. Prøv igen om lidt.",famMade:"Familien er oprettet. Send koden til de andre.",famJoined:"Du er med i familien nu.",famLeft:"Du har forladt familien.",famWeek:"ugen",famOld:"Gammel fælles topliste",famShareMsg:"Kom med på vores familie-topliste i IQ Mahjong. Åbn spillet, tryk på trofæet og så Familie, og skriv koden: {c}",r0:"Nysgerrig",r1:"Kvik",r2:"Skarp",r3:"Klog",r4:"Skarpsindig",r5:"Brillant",r6:"Genial",r7:"Geni",
   newRank:"Ny rang: {r} · IQ {iq}",lvlDoneT:"Bane {n} klaret",
   lvlDoneB:"Bane {m} har {tiles} brikker i {layers} lag og {kinds} slags motiver.",
   playOn:"Spil videre",toHome:"Til forsiden",overT:"Bakken er fuld",
@@ -681,7 +720,7 @@ window.I18N={
   p3:["Flot!","Godt set!","Sådan!"],p5:["Stærkt spillet!","Du er i gang!","Skarpt!"],
   p8:["Fantastisk!","Du brænder!","Imponerende!"],p12:["Utroligt!","Uovervindelig!","Mesterligt!"],copyCode:"Kopiér kode",fromCode:"Hent fra en kode (erstatter det, du har nu):",getBtn:"Hent",pasteHere:"Indsæt kode her",backupHow:"Kopiér koden og gem den, fx i Noter. Med koden kan du hente point, bane og jeres rum tilbage — også på en anden telefon.",backup:"Sikkerhedskode",restore:"Gendan",backupInfo:"Gem koden et sikkert sted. Med den kan du hente dit spil og jeres rum tilbage på en hvilken som helst telefon.",backupTxt:"Min sikkerhedskode til IQ Mahjong. Gem den — med den kan jeg hente mit spil tilbage: {c}",restoreAsk:"Indsæt din sikkerhedskode:",restoreOk:"Hentet tilbage: {n} · {p} point · bane {l}",restoreBad:"Koden kunne ikke læses",restoreNone:"Fandt ingen fremgang til den kode",delAsk:"Fjern {n} fra toplisten?",delOk:"{n} er fjernet",delFail:"Kunne ikke fjerne {n}",invite:"Inviter andre",inviteTxt:"Kom og spil IQ Mahjong med os — tryk på linket, så er du med på vores fælles topliste: {u}",cloudOk:"Forbundet! I er på samme liste nu.",cloudFail:"Kunne ikke forbinde. Tjek project ID og API key.",joined:"Du er med på toplisten «{r}»",connecting:"Forbinder…",shareMine:"Del mine point",pasteCode:"Indsæt kode",pasteAsk:"Indsæt koden du har fået:",pasteBad:"Koden kunne ikke læses",pasteOk:"{n} er nu på listen",shareScore:"{n}: {p} point · bane {l} i IQ Mahjong. Indsæt min kode i din topliste: {c}",points:"Point",best:"Rekord",resume:"Fortsæt bane {n}",newGame:"Start forfra",resetAsk:"Start helt forfra? Dine point og din bane nulstilles.",yes:"Ja, start forfra",no:"Nej, behold",combo:"Kæde x{k}",lvlBonus:"Bane-bonus +{p}",cloudTitle:"Fælles topliste",cloudInfo:"Skriv jeres rumnavn, så ser I hinandens point. Projekt-id og nøgle får du i Firebase — se vejledningen.",room:"Rumnavn",connect:"Forbind",cloudOn:"Forbundet til {r}",refresh:"Opdater",duelTitle:"Dyst",duelInfo:"I spiller de præcis samme baner. Brug samme kode, spil til I taber, og se hvem der får flest point.",duelCode:"Dystkode",duelNew:"Ny kode",duelStart:"Start dyst",duelResultT:"Din dyst er slut",duelResultB:"Kode {c} · {iq} point · bane {n}. Send resultatet til din modstander.",shareBtn:"Send resultat",copied:"Kopieret",endDuel:"Afslut dyst",duelOn:"Dyst {c}",shareText:"Jeg fik {iq} point på bane {n} i IQ Mahjong (dystkode {c}). Kan du slå det?",helpBtn:"Sådan spiller du",helpT:"Sådan spiller du",helpB:"1. Tryk på en fri brik med guldkant. Brikker uden guldkant er låst af en brik ovenpå eller af brikker på begge sider. Mærket øverst på brikken viser tallet eller tegnet, så motiverne er lettere at kende.\n\n2. Brikken ryger i bakken nederst. To ens forsvinder og giver point. Den grønne ring kommer kun, når du bruger Tip.\n\n3. Bakken har kun 4 pladser. Bliver den fuld uden et par, er banen tabt.\n\n4. Guldbrikker med x2 giver dobbelt, når begge brikker i parret er guld.\n\nTip: Kig efter et par, før du fylder bakken.\n\nPå forsiden: ⚔️ dyst · 🏆 topliste · 🌐 sprog · 🎁 julekalender",homeLbl:"Hjem",hintLbl:"Tip",undoLbl:"Fortryd",shufLbl:"Bland",helpLbl:"Hjælp",leftLbl:"{n} tilbage",noPair:"Ingen frie par lige nu",locked:"Den brik er låst. Vælg en lys brik."},
 
- en:{famPrivacy:"Only name, points, IQ and level are shared with the family. No email, password or location.",famNewName:"New nickname",famRenamed:"Name changed.",famCount:"{n} in the family",famRename:"Change name",famCodeLbl:"Family code",famNamePh:"E.g. Grandma",famNameLbl:"Your nickname",famBtn:"Family",famTitle:"Family",famIntro:"Make a little leaderboard with the family. One person creates the family and shares the code, the rest join with it.",famNameFirst:"Enter your name at the top of the leaderboard first.",famCreate:"Create family",famJoinBtn:"Join",famCodePh:"XXXX-XXXX",famYourCode:"Your family code",famCopy:"Copy",famCopied:"Code copied",famShare:"Share",famLeave:"Leave family",famLeaveSure:"Leave the family? Your points stay on your phone.",famBadCode:"No family has that code.",famFull:"The family is full.",famOffline:"Could not reach the server. Try again shortly.",famMade:"Family created. Send the code to the others.",famJoined:"You are in the family now.",famLeft:"You have left the family.",famWeek:"week",famOld:"Old shared leaderboard",famShareMsg:"Join our family leaderboard in IQ Mahjong. Open the game, tap the trophy and then Family, and enter the code: {c}",r0:"Curious",r1:"Quick",r2:"Sharp",r3:"Clever",r4:"Astute",r5:"Brilliant",r6:"Ingenious",r7:"Genius",
+ en:{dagLocked1:"1 task",dagBtn:"Daily tasks",dagTitle:"Daily tasks",dagIntro:"Three new tasks every day. Finish them and the chests open.",dagDone:"Done",dagOpen:"Open",dagTaken:"Opened",dagLocked:"{n} tasks",dagNew:"New tasks tomorrow",dagGot:"You got {p}",dagChest:"Chest",dagAllDone:"All three tasks done. Nicely played.",tPair:"Match {n} pairs",tLevel:"Clear {n} levels",tChain:"Reach a chain of {n}",tGold:"Take {n} gold pairs",tClean:"Clear a level without hints",famPrivacy:"Only name, points, IQ and level are shared with the family. No email, password or location.",famNewName:"New nickname",famRenamed:"Name changed.",famCount:"{n} in the family",famRename:"Change name",famCodeLbl:"Family code",famNamePh:"E.g. Grandma",famNameLbl:"Your nickname",famBtn:"Family",famTitle:"Family",famIntro:"Make a little leaderboard with the family. One person creates the family and shares the code, the rest join with it.",famNameFirst:"Enter your name at the top of the leaderboard first.",famCreate:"Create family",famJoinBtn:"Join",famCodePh:"XXXX-XXXX",famYourCode:"Your family code",famCopy:"Copy",famCopied:"Code copied",famShare:"Share",famLeave:"Leave family",famLeaveSure:"Leave the family? Your points stay on your phone.",famBadCode:"No family has that code.",famFull:"The family is full.",famOffline:"Could not reach the server. Try again shortly.",famMade:"Family created. Send the code to the others.",famJoined:"You are in the family now.",famLeft:"You have left the family.",famWeek:"week",famOld:"Old shared leaderboard",famShareMsg:"Join our family leaderboard in IQ Mahjong. Open the game, tap the trophy and then Family, and enter the code: {c}",r0:"Curious",r1:"Quick",r2:"Sharp",r3:"Clever",r4:"Astute",r5:"Brilliant",r6:"Ingenious",r7:"Genius",
   newRank:"New rank: {r} · IQ {iq}",lvlDoneT:"Level {n} cleared",
   lvlDoneB:"Level {m} has {tiles} tiles in {layers} layers and {kinds} different designs.",
   playOn:"Keep playing",toHome:"Back to home",overT:"The tray is full",
@@ -981,6 +1020,11 @@ function addIQ(n){
   if(after!==before) toast(T("newRank",{r:T(after),iq:IQ}));
 }
 function praise(isGold){
+  if(window.DAGTAEL){
+    window.DAGTAEL("par",1);
+    if(isGold) window.DAGTAEL("guld",1);
+    window.DAGTAEL("kaede",G.streak||0);
+  }
   const left=G.tiles.filter(x=>x.state!=="gone").length, done=G.total-left, k=G.streak;
   if(left===2){ toast(T("last")); return; }
   if(isGold){ toast(T("gold")); return; }
@@ -1334,6 +1378,11 @@ function doShuffle(){
 }
 
 function levelDone(){
+  if(window.DAGTAEL){
+    window.DAGTAEL("baner",1);
+    const d0=difficulty(G.level);
+    if(d0.hints-G.hints<=0) window.DAGTAEL("ren",1);
+  }
   const bonus=500*G.level;
   PTS+=bonus; if(PTS>BEST&&!(window.DUEL&&window.DUEL.on)) BEST=PTS;
   save(); if(window.LB) window.LB.submit();
@@ -1929,6 +1978,111 @@ setTimeout(()=>{try{
   if(!localStorage.getItem("iq:helpSeen")&&window.GAME&&
      window.GAME.pts()===0&&window.GAME.level()===1&&window.GAME.iq()===0)openHelp();
 }catch(e){}},1200);
+
+/* ---------- dagens opgaver ---------- */
+/* Tre opgaver om dagen, de samme for alle, trukket ud fra datoen.
+   Kisterne aabner efterhaanden som opgaverne bliver klaret. */
+const DAG_KEY="iq:dag";
+const OPGAVER=[
+  {k:"tPair", maal:[20,30,40,60],  tael:"par"},
+  {k:"tLevel",maal:[2,3,4],        tael:"baner"},
+  {k:"tChain",maal:[5,8,10],       tael:"kaede"},
+  {k:"tGold", maal:[1,2,3],        tael:"guld"},
+  {k:"tClean",maal:[1],            tael:"ren"}
+];
+const KISTER=[{pts:1000},{pts:2500,hint:1},{pts:6000,hint:1,undo:1,shuf:1}];
+function dagNoegle(d){
+  const t={};
+  new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Copenhagen",year:"numeric",month:"2-digit",day:"2-digit"})
+    .formatToParts(d||new Date()).forEach(x=>t[x.type]=x.value);
+  return t.year+"-"+t.month+"-"+t.day;
+}
+function dagTerning(txt){ let h=2166136261; for(let i=0;i<txt.length;i++){h^=txt.charCodeAt(i);h=Math.imul(h,16777619);} 
+  return ()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%1000)/1000;}; }
+function dagNye(noegle){
+  const r=dagTerning(noegle), valg=[], brugt={};
+  while(valg.length<3){
+    const i=Math.floor(r()*OPGAVER.length);
+    if(brugt[i]) continue;
+    brugt[i]=1;
+    const o=OPGAVER[i];
+    valg.push({k:o.k, tael:o.tael, maal:o.maal[Math.floor(r()*o.maal.length)], n:0});
+  }
+  return {dag:noegle, opg:valg, kister:[0,0,0]};
+}
+let DAG=null;
+try{ DAG=JSON.parse(localStorage.getItem(DAG_KEY)||"null"); }catch(e){}
+if(!DAG||DAG.dag!==dagNoegle()) DAG=dagNye(dagNoegle());
+function dagGem(){ try{ localStorage.setItem(DAG_KEY,JSON.stringify(DAG)); }catch(e){} }
+function dagKlaret(){ return DAG.opg.filter(o=>o.n>=o.maal).length; }
+/* taelles op fra selve spillet */
+window.DAGTAEL=function(hvad,vaerdi){
+  if(window.DUEL&&window.DUEL.on) return;
+  if(!DAG||DAG.dag!==dagNoegle()){ DAG=dagNye(dagNoegle()); }
+  let roert=false;
+  DAG.opg.forEach(o=>{
+    if(o.tael!==hvad||o.n>=o.maal) return;
+    if(hvad==="kaede") o.n=Math.max(o.n,vaerdi||0);
+    else o.n=Math.min(o.maal,o.n+(vaerdi||1));
+    roert=true;
+  });
+  if(roert){ dagGem(); dagPrik(); }
+};
+function dagPrik(){
+  const b=document.getElementById("dagBtn"); if(!b) return;
+  const klar=dagKlaret();
+  const tal=document.getElementById("dagTal"); if(tal) tal.textContent=klar+"/3";
+  const venter=DAG.kister.some((t,i)=>!t&&klar>i);
+  const d=b.querySelector(".nydot");
+  if(venter&&!d) b.insertAdjacentHTML("beforeend",'<span class="nydot"></span>');
+  if(!venter&&d) d.remove();
+}
+function dagTegn(){
+  const klar=dagKlaret();
+  document.getElementById("kister").innerHTML=KISTER.map((k,i)=>{
+    const taget=DAG.kister[i], kan=klar>i;
+    return '<button class="kiste '+(taget?"aaben":kan?"klar":"laast")+'" data-k="'+i+'">'+
+      '<span>'+(taget?"\u2728":kan?"\ud83c\udf81":"\ud83d\udd12")+'</span>'+
+      '<small>'+(taget?window.T("dagTaken"):kan?window.T("dagOpen"):(i===0?window.T("dagLocked1"):window.T("dagLocked",{n:i+1})))+'</small></button>';
+  }).join("");
+  document.getElementById("opgaver").innerHTML=DAG.opg.map(o=>{
+    const f=o.n>=o.maal, pct=Math.min(100,Math.round(o.n/o.maal*100));
+    return '<div class="opg'+(f?" faerdig":"")+'"><div class="opgT"><span>'+
+      (f?"\u2713 ":"")+window.T(o.k,{n:o.maal})+'</span><b>'+Math.min(o.n,o.maal)+"/"+o.maal+'</b></div>'+
+      '<div class="opgB"><i style="width:'+pct+'%"></i></div></div>';
+  }).join("");
+  document.getElementById("dagStatus").textContent=
+    klar>=3?window.T("dagAllDone"):window.T("dagNew");
+  dagPrik();
+}
+const dagBox=document.getElementById("dagBox");
+document.getElementById("dagBtn").onclick=()=>{ dagTegn(); dagBox.classList.add("on"); };
+document.getElementById("dagLuk").onclick=()=>dagBox.classList.remove("on");
+dagBox.addEventListener("click",e=>{ if(e.target===dagBox) dagBox.classList.remove("on"); });
+dagBox.addEventListener("click",e=>{
+  const b=e.target.closest(".kiste"); if(!b) return;
+  const i=+b.dataset.k;
+  if(DAG.kister[i]||dagKlaret()<=i) return;
+  const k=KISTER[i];
+  DAG.kister[i]=1; dagGem();
+  if(k.pts&&window.GAME&&window.GAME.addPts) window.GAME.addPts(k.pts);
+  if(window.JULBONUS){
+    if(k.hint) window.JULBONUS.hint=(window.JULBONUS.hint|0)+k.hint;
+    if(k.undo) window.JULBONUS.undo=(window.JULBONUS.undo|0)+k.undo;
+    if(k.shuf) window.JULBONUS.shuf=(window.JULBONUS.shuf|0)+k.shuf;
+    try{ localStorage.setItem("iq:julbonus",JSON.stringify({hint:window.JULBONUS.hint|0,
+      undo:window.JULBONUS.undo|0,shuf:window.JULBONUS.shuf|0})); }catch(e){}
+  }
+  const dele=[]; 
+  if(k.pts) dele.push(k.pts.toLocaleString(window.LANG||"da")+" "+window.T("points").toLowerCase());
+  if(k.hint) dele.push("+"+k.hint+" "+window.T("hintLbl"));
+  if(k.undo) dele.push("+"+k.undo+" "+window.T("undoLbl"));
+  if(k.shuf) dele.push("+"+k.shuf+" "+window.T("shufLbl"));
+  dagTegn(); paintHome();
+  try{ if(window.LB&&window.LB.push) window.LB.push(true); }catch(e){}
+  document.getElementById("dagStatus").textContent=window.T("dagGot",{p:dele.join(" · ")});
+});
+dagPrik();
 
 /* ---------- familie ---------- */
 const famBox=document.getElementById("famBox");
