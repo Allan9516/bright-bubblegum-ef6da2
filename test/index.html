@@ -1711,7 +1711,8 @@ document.getElementById("langBtn").onclick=()=>{ paintLangs(); langBox.classList
 /* ---------- sikkerhedskode: hele dit spil i én streng ---------- */
 function backupCode(){
   const raw=[(cloud&&cloud.proj)||"",(cloud&&cloud.key)||"",(cloud&&cloud.room)||"",me.id,me.name,
-    window.GAME.best(),window.GAME.level(),window.GAME.iq()].join("|");
+    window.GAME.best(),window.GAME.level(),window.GAME.iq(),
+    (FAM&&FAM.code)||"",(FAM&&FAM.playerId)||"",(FAM&&FAM.token)||"",(FAM&&FAM.adminToken)||""].join("|");
   return "IQMJB."+btoa(unescape(encodeURIComponent(raw))).replace(/=+$/,"");
 }
 function readBackup(txt){
@@ -1721,7 +1722,8 @@ function readBackup(txt){
     const p=decodeURIComponent(escape(atob(m[1]))).split("|");
     if(p.length<5) return null;
     return {proj:p[0],key:p[1],room:p[2],id:p[3],name:p[4],
-      pts:+p[5]||0,level:+p[6]||0,iq:+p[7]||0};
+      pts:+p[5]||0,level:+p[6]||0,iq:+p[7]||0,
+      famCode:p[8]||"",famPlayer:p[9]||"",famToken:p[10]||"",famAdmin:p[11]||""};
   }catch(e){ return null; }
 }
 async function doRestore(txt){
@@ -1733,8 +1735,21 @@ async function doRestore(txt){
     cloud={proj:b.proj,key:b.key,room:b.room||"familie"};
     await setJSON("cloud",cloud,false);
   }
+  /* familien foelger med koden, saa man lander paa sin egen raekke igen
+     og ikke bliver til en ny spiller paa listen */
+  if(b.famCode&&b.famPlayer&&b.famToken){
+    FAM={code:b.famCode,playerId:b.famPlayer,token:b.famToken};
+    if(b.famAdmin) FAM.adminToken=b.famAdmin;
+    famGem();
+  }
   let mine=null;
-  try{ mine=(await cloudList()).find(e=>e.id===me.id); }catch(e){}
+  if(b.famCode&&b.famPlayer){
+    try{
+      const r=await famKald("leaderboard",{code:b.famCode});
+      if(r&&r.ok) mine=(r.players||[]).find(e=>e.id===b.famPlayer)||null;
+    }catch(e){}
+  }
+  if(!mine){ try{ mine=(await cloudList()).find(e=>e.id===me.id); }catch(e){} }
   /* koden baerer selv tallene; det hoejeste af kode og liste vinder */
   const best={pts:Math.max(b.pts||0,(mine&&mine.pts)||0),
               level:Math.max(b.level||0,(mine&&mine.level)||0)||1,
@@ -1742,7 +1757,7 @@ async function doRestore(txt){
   if(!best.pts && !mine){ alert(window.T("restoreNone")); paintHome(); return; }
   window.GAME.restore({iq:best.iq,pts:best.pts,best:best.pts,level:best.level});
   try{ await submit(); }catch(e){}
-  cache=await cloudList();
+  cache=FAM?await famHent():await cloudList();
   paintRows(); paintHome();
   alert(window.T("restoreOk",{n:me.name,p:best.pts.toLocaleString(window.LANG||"da"),l:best.level}));
 }
