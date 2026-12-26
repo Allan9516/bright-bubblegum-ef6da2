@@ -435,11 +435,8 @@
 
   /* banen */
   :root.jul body{background:radial-gradient(135% 75% at 50% -12%, #1d7357 0%, #0c3a2b 44%, #04201a 100%)}
-  :root.jul .tile{background:linear-gradient(150deg,#fff 0%,#cfe4f2 55%,#8fb3c9 100%)}
-  :root.jul .tile::before{content:"";position:absolute;left:7px;right:8px;top:-2px;height:4px;z-index:2;
-    border-radius:8px 8px 50% 50%;background:rgba(255,255,255,.92);box-shadow:0 1px 0 rgba(186,213,234,.8)}
-  :root.jul .tile.locked::before{opacity:.45}
-  :root.jul .tile.gold{background:linear-gradient(150deg,#ffe49a,#c07a1a)}
+  /* julen pynter rundt om spillet, men roerer ikke brikkerne:
+     de skal se ens ud hele aaret, saa de er lige til at laese */
 
   :root.jul .lvl{background:radial-gradient(circle at 35% 28%,#d8162b,#7d0a18)}
   :root.jul .btn{background:radial-gradient(circle at 34% 28%,#229752,#0b4522 78%)}
@@ -671,7 +668,7 @@
     <div id="cStatus" style="padding:0 12px 10px;font-size:13px;color:#ffe9c2"></div>
     <div class="namebox"><button id="inviteBtn" style="flex:1;background:linear-gradient(180deg,#f2bd58,#cf9226)" data-i18n="invite">Inviter andre</button></div>
   </div>
-  <div style="text-align:center;font-size:11px;color:#e0c89a;padding:6px 0 2px;letter-spacing:1px">version 37 · TESTUDGAVE</div>
+  <div style="text-align:center;font-size:11px;color:#e0c89a;padding:6px 0 2px;letter-spacing:1px">version 41 · TESTUDGAVE</div>
   <div class="bnote" data-i18n="shareNote">Toplisten deles med alle der spiller. Dit navn og dine point kan ses af andre.</div>
   <button class="close" id="resetAll" style="background:rgba(255,255,255,.1);color:#ffd2c2;box-shadow:none" data-i18n="newGame">Start forfra</button>
   <button class="close" id="closeBoard" style="margin-top:0" data-i18n="close">Luk</button>
