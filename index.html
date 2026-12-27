@@ -673,7 +673,7 @@
     <div id="cStatus" style="padding:0 12px 10px;font-size:13px;color:#ffe9c2"></div>
     <div class="namebox"><button id="inviteBtn" style="flex:1;background:linear-gradient(180deg,#f2bd58,#cf9226)" data-i18n="invite">Inviter andre</button></div>
   </div>
-  <div style="text-align:center;font-size:11px;color:#e0c89a;padding:6px 0 2px;letter-spacing:1px">version 44</div>
+  <div style="text-align:center;font-size:11px;color:#e0c89a;padding:6px 0 2px;letter-spacing:1px">version 45</div>
   <div class="bnote" data-i18n="shareNote">Toplisten deles med alle der spiller. Dit navn og dine point kan ses af andre.</div>
   <button class="close" id="resetAll" style="background:rgba(255,255,255,.1);color:#ffd2c2;box-shadow:none" data-i18n="newGame">Start forfra</button>
   <button class="close" id="closeBoard" style="margin-top:0" data-i18n="close">Luk</button>
@@ -2847,9 +2847,17 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   }
 
   /* ---- temaet til og fra ---- */
-  const auto=()=>{const m=nu().getMonth();return m===10||m===11||m===0;};
+  /* julen vises kun i selve juletiden: 1. til 26. december.
+     Udenfor den er temaet slukket og gaveknappen skjult, og alt
+     kommer af sig selv igen til naeste december. */
+  const iJulen=()=>{const d=nu();return d.getMonth()===11&&d.getDate()<=26;};
+  if(!iJulen()){
+    const k=D.getElementById("kalBtn"); if(k) k.style.display="none";
+    root.classList.remove("jul");
+    return;
+  }
   let temaPaa=get("jultema",null);
-  if(temaPaa===null)temaPaa=auto();
+  if(temaPaa===null)temaPaa=true;
   function saetTema(p,lyd){
     temaPaa=p;set("jultema",p);
     root.classList.toggle("jul",p);
